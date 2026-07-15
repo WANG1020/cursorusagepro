@@ -1,0 +1,130 @@
+{
+  "name": "cursor-usage-pro",
+  "displayName": "Cursor Usage Pro",
+  "description": "在状态栏实时显示 Cursor Auto/Composer 与 API 用量池。支持 macOS 自动读取浏览器 Cookie，一键配置向导。",
+  "version": "0.3.1",
+  "publisher": "WANG1020",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/WANG1020/cursorusagepro.git"
+  },
+  "bugs": {
+    "url": "https://github.com/WANG1020/cursorusagepro/issues"
+  },
+  "homepage": "https://github.com/WANG1020/cursorusagepro#readme",
+  "keywords": [
+    "cursor",
+    "usage",
+    "billing",
+    "status bar",
+    "composer",
+    "api"
+  ],
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "cursorUsagePro.setup",
+        "title": "Cursor Usage Pro: Setup",
+        "icon": "$(account)"
+      },
+      {
+        "command": "cursorUsagePro.refresh",
+        "title": "Cursor Usage Pro: Refresh",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "cursorUsagePro.openSettings",
+        "title": "Cursor Usage Pro: Open Settings"
+      },
+      {
+        "command": "cursorUsagePro.openDashboard",
+        "title": "Cursor Usage Pro: Open Cursor Dashboard"
+      },
+      {
+        "command": "cursorUsagePro.copyDebugJson",
+        "title": "Cursor Usage Pro: Copy Last Debug JSON"
+      }
+    ],
+    "configuration": {
+      "title": "Cursor Usage Pro",
+      "properties": {
+        "cursorUsagePro.autoReadBrowserCookie": {
+          "type": "boolean",
+          "default": true,
+          "description": "Try to read WorkosCursorSessionToken from macOS browser cookie databases via Python."
+        },
+        "cursorUsagePro.refreshMinutes": {
+          "type": "number",
+          "default": 3,
+          "minimum": 1,
+          "description": "Refresh interval in minutes."
+        },
+        "cursorUsagePro.dashboardUrl": {
+          "type": "string",
+          "default": "https://cursor.com/dashboard?tab=spending",
+          "description": "Cursor dashboard URL opened when clicking the status item."
+        },
+        "cursorUsagePro.apiUrl": {
+          "type": "string",
+          "default": "https://cursor.com/api/dashboard/get-current-period-usage",
+          "description": "Cursor usage API URL. Change this if Cursor updates the dashboard endpoint."
+        },
+        "cursorUsagePro.warningPercent": {
+          "type": "number",
+          "default": 80,
+          "minimum": 1,
+          "maximum": 100
+        },
+        "cursorUsagePro.dangerPercent": {
+          "type": "number",
+          "default": 95,
+          "minimum": 1,
+          "maximum": 100
+        },
+        "cursorUsagePro.compact": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show compact status text."
+        },
+        "cursorUsagePro.forceIPv4": {
+          "type": "boolean",
+          "default": false,
+          "description": "Force IPv4 when connecting to Cursor API. Enable if you see TLS/socket errors on some networks."
+        },
+        "cursorUsagePro.requestTimeoutSeconds": {
+          "type": "number",
+          "default": 30,
+          "minimum": 5,
+          "maximum": 120,
+          "description": "HTTP request timeout in seconds."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package --no-dependencies"
+  },
+  "dependencies": {
+    "https-proxy-agent": "^7.0.6"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.4.5",
+    "@vscode/vsce": "^2.15.0"
+  }
+}
