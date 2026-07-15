@@ -34,7 +34,7 @@ npm run compile
 
 ## 首次配置（友好向导）
 
-1. `⌘ + Shift + P` → 输入 `Cursor Usage Pro: Setup`
+1. `Ctrl + Shift + P`（Windows）或 `⌘ + Shift + P`（macOS）→ 输入 `Cursor Usage Pro: Setup`
 2. 选择：
    - **自动读取浏览器 Cookie**（macOS，需已登录 cursor.com）
    - **手动粘贴 Session Token**
@@ -54,7 +54,7 @@ npm run compile
 npm run package
 ```
 
-生成 `cursor-usage-pro-0.3.1.vsix`。
+生成 `cursor-usage-pro-0.3.2.vsix`。
 
 ### 2. 发布到 Open VSX
 
@@ -99,6 +99,9 @@ npx vsce publish -p <AZURE_PAT>
 
 **显示 Cursor parse**  
 Cursor 接口字段可能变更。执行 `Cursor Usage Pro: Copy Last Debug JSON`，把 JSON 提 Issue。
+
+**命令找不到（command not found）**  
+请卸载旧版，安装最新 **v0.3.2+** VSIX，然后 **重新加载窗口**（`Developer: Reload Window`）。
 
 **网络错误**  
 检查 `http.proxy`、`cursorUsagePro.forceIPv4`，或切换 VPN。

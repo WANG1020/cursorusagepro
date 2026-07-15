@@ -2,7 +2,7 @@
   "name": "cursor-usage-pro",
   "displayName": "Cursor Usage Pro",
   "description": "在状态栏实时显示 Cursor Auto/Composer 与 API 用量池。支持 macOS 自动读取浏览器 Cookie，一键配置向导。",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "publisher": "WANG1020",
   "license": "MIT",
   "repository": {
@@ -28,7 +28,12 @@
     "Other"
   ],
   "activationEvents": [
-    "onStartupFinished"
+    "onStartupFinished",
+    "onCommand:cursorUsagePro.setup",
+    "onCommand:cursorUsagePro.refresh",
+    "onCommand:cursorUsagePro.openSettings",
+    "onCommand:cursorUsagePro.openDashboard",
+    "onCommand:cursorUsagePro.copyDebugJson"
   ],
   "main": "./out/extension.js",
   "contributes": {
@@ -116,7 +121,7 @@
     "vscode:prepublish": "npm run compile",
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
-    "package": "vsce package --no-dependencies"
+    "package": "vsce package"
   },
   "dependencies": {
     "https-proxy-agent": "^7.0.6"

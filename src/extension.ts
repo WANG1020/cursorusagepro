@@ -5,7 +5,6 @@ import * as cp from 'child_process';
 import * as os from 'os';
 import * as fs from 'fs/promises';
 import * as path from 'path';
-import { HttpsProxyAgent } from 'https-proxy-agent';
 
 type Pool = {
   name: string;
@@ -742,7 +741,7 @@ function fetchJson(apiUrl: string, token: string, method: 'GET' | 'POST'): Promi
     const headers: Record<string, string> = {
       'Accept': 'application/json',
       'Cookie': `WorkosCursorSessionToken=${sessionToken}`,
-      'User-Agent': 'CursorUsagePro/0.3'
+      'User-Agent': 'CursorUsagePro/0.3.2'
     };
     if (method === 'POST') {
       headers['Content-Type'] = 'application/json';
@@ -789,9 +788,16 @@ function fetchJson(apiUrl: string, token: string, method: 'GET' | 'POST'): Promi
 function createRequestAgent(hostname: string, forceIPv4: boolean): Agent | undefined {
   const proxyUrl = resolveProxyUrl(hostname);
   if (proxyUrl) {
-    const httpConfig = vscode.workspace.getConfiguration('http');
-    const strictSsl = httpConfig.get<boolean>('proxyStrictSSL', true);
-    return new HttpsProxyAgent(proxyUrl, { rejectUnauthorized: strictSsl });
+    try {
+      // 延迟加载，避免 VSIX 未打包依赖时扩展无法激活
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      const { HttpsProxyAgent } = require('https-proxy-agent') as typeof import('https-proxy-agent');
+      const httpConfig = vscode.workspace.getConfiguration('http');
+      const strictSsl = httpConfig.get<boolean>('proxyStrictSSL', true);
+      return new HttpsProxyAgent(proxyUrl, { rejectUnauthorized: strictSsl });
+    } catch {
+      console.warn('Cursor Usage Pro: https-proxy-agent unavailable, proxy ignored.');
+    }
   }
   if (forceIPv4) {
     return new https.Agent({ family: 4 });
